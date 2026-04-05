@@ -8,8 +8,13 @@ export class RealtimeRelay {
     this.wss = null;
   }
 
-  listen(port) {
-    this.wss = new WebSocketServer({ port });
+  listen(port, server) {
+    // If an existing HTTP server is provided, attach to it; otherwise create standalone
+    if (server) {
+      this.wss = new WebSocketServer({ server });
+    } else {
+      this.wss = new WebSocketServer({ port });
+    }
     this.wss.on('connection', this.connectionHandler.bind(this));
     this.log(`Listening on ws://localhost:${port}`);
   }
